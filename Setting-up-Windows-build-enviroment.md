@@ -42,4 +42,4 @@ and then build boost
 `b2 -a toolset=msvc-14.1 address-model=64 link=static variant=release --build-type=complete stage`
 ## Building SPHTX
 `cmake -G "Visual Studio 15 2017 Win64" . -DBOOST_ROOT= -DOPENSSL_ROOT_DIR=
--DDOXYGEN_EXECUTABLE= -DFULL_STATIC_BUILD=ON -DCMAKE_BUILD_TYPE=Release`
+-DFULL_STATIC_BUILD=ON -DCMAKE_BUILD_TYPE=Release`
