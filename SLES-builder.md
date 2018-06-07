@@ -8,7 +8,7 @@ sudo SUSEConnect -p sle-module-toolchain/12/x86_64
 
 ## Downloading required packages
 ```
-sudo zypper install java-1_8_0-openjdk gcc gcc-c++ gcc-fortran gcc7 gcc7-c++ gcc7-fortran libreadline6 readline-devel make cmake git-core libdb-4_8 python-devel libbz2-devel
+sudo zypper install java-1_8_0-openjdk gcc gcc-c++ gcc-fortran gcc7 gcc7-c++ gcc7-fortran libreadline6 readline-devel make cmake git-core libdb-4_8 python-devel libbz2-devel zlib-devel
 ```
 ### Adding additional repos
 ```
