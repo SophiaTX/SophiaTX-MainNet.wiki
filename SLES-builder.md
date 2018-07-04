@@ -26,6 +26,7 @@ Create folder /var/lib/jenkins/libs. Then start a slave and set up this env var:
 * OPENSSL_102=/var/lib/jenkins/libs/openssl-1.0.2o
 * CC=/usr/bin/gcc-7
 * CXX=/usr/bin/g++-7
+* JAVA_HOME=/usr/lib64/jvm/java-1.8.0-openjdk-1.8.0/
 
 
 
