@@ -95,7 +95,81 @@ response:
 }
 ```
 ## Creating application
-TODO
+Next step is to create application, that we will use for sending custom document
+```
+>>>create_application 4PMRaUBMJmL89eWcb1XrpL7DFGhJ TESTAPP "www.sophiatx.com" "" 0
+```
+
+result:
+```
+[
+  "application_create",{
+    "fee": "0.000000 SPHTX",
+    "author": "4PMRaUBMJmL89eWcb1XrpL7DFGhJ",
+    "name": "TESTAPP",
+    "url": "www.sophiatx.com",
+    "metadata": "",
+    "price_param": 0
+  }
+]
+```
+Now you need to sign and broadcast it as in create account.
+### Checking if account was created
+```
+>>>get_applications ["TESTAPP"]
+```
+result:
+```
+[{
+    "id": 1,
+    "name": "TESTAPP",
+    "author": "4PMRaUBMJmL89eWcb1XrpL7DFGhJ",
+    "url": "www.sophiatx.com",
+    "metadata": "",
+    "price_param": "permanent"
+  }
+]
+```
 ## Creating custom json operation
-TODO
+Now the final step sending message Hello world. For that we will use make_custom_json_operation.
+```
+make_custom_json_operation 1 GN3Ug8ou6tiE4kWvyopJBJmZgcw ["4PMRaUBMJmL89eWcb1XrpL7DFGhJ"] "{\"Hello World\"}"
+```
+result:
+```
+[
+  "custom_json",{
+    "fee": "0.000000 SPHTX",
+    "sender": "GN3Ug8ou6tiE4kWvyopJBJmZgcw",
+    "recipients": [
+      "4PMRaUBMJmL89eWcb1XrpL7DFGhJ"
+    ],
+    "app_id": 1,
+    "json": "{\"Hello World\"}"
+  }
+]
+```
+Now we need to sign and send it 
+### Checking message
+```
+get_received_documents 1 GN3Ug8ou6tiE4kWvyopJBJmZgcw "by_sender" 10 1
+```
+
+result:
+```
+[[
+    1,{
+      "sender": "GN3Ug8ou6tiE4kWvyopJBJmZgcw",
+      "recipients": [
+        "4PMRaUBMJmL89eWcb1XrpL7DFGhJ"
+      ],
+      "app_id": 1,
+      "data": "{\"Hello World\"}",
+      "received": "2018-07-10T11:37:42",
+      "binary": false
+    }
+  ]
+]
+```
+
 
