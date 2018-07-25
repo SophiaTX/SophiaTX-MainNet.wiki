@@ -36,7 +36,7 @@ Output should look like something like this
 ```
 Now you need to vest tokens to you account and update yourself as witness
 ```
-unlocked >>> transfer_to_vesting YOUR_ACCOUNT_NAME YOUR_ACCOUNT_NAME "250000 SPTHX" true
+unlocked >>> transfer_to_vesting YOUR_ACCOUNT_NAME YOUR_ACCOUNT_NAME "250000 SPHTX" true
 unlocked >>> update_witness YOUR_ACCOUNT_NAME "YOUR_URL" SPH6m3vR9ZfRiGCSmpdY8G6kaAjXxGYBxu6pRE99cFL95SEcxEWeh {} true
 ```
 Now kill the daemon and modify config.ini
