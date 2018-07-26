@@ -26,7 +26,8 @@ webserver-ws-endpoint = 0.0.0.0:8090
 ``` 
 ### Rerun the node
 Now go back and rerun the node
-```cd ..
+```
+cd ..
 ./sophiatxd
 ```
 ### Check if node is syncing
