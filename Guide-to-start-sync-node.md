@@ -1,7 +1,7 @@
 ### Download latest binaries
 Go [here](https://github.com/SophiaTX/SophiaTX/releases) and download latest binaries.
 ### Extract the binaries
-Please run this command to extract the binaries `tar -xzf BINARY_NAME.tar.gz`
+Please run this command to extract the binaries `tar -xzf BINARY_NAME`
 ### Start a node
 Please execute following command to run the node `./sophiatxd` and kill it (Ctrl + C)
 ### Modify configuration
