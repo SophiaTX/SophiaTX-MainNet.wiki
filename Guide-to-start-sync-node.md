@@ -24,6 +24,8 @@ plugin = custom_api
 
 webserver-ws-endpoint = 0.0.0.0:8090
 ``` 
+When you finished you can save document with Ctrl+x and then pre Y to approve changes.
+
 ### Rerun the node
 Now go back and rerun the node
 ```
