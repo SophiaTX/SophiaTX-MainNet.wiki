@@ -31,11 +31,11 @@ cd ..
 ./sophiatxd
 ```
 ### Check if node is syncing
-Open new terminal window and run wallet ```./cli_wallet``` when wallet is running set up a password for wallet and execute info command to check if node is syncing.
+Open new terminal window and run wallet `./cli_wallet` when wallet is running set up a password for wallet and execute info command to check if node is syncing.
 ```
-new >>> set_password YOUR_PASSWORD
-locked >>> unlock YOUR_PASSWORD
-unlocked >>> info
+set_password YOUR_PASSWORD
+unlock YOUR_PASSWORD
+info
 ```
 Output should look like something like this
 ```
