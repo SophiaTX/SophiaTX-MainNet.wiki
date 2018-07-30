@@ -51,6 +51,8 @@ private-key = 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6 (just example)
 ```
 And rerun the daemon with command 
 ``` ./sophiatxd --enable-stale-production ```
+### Check if your setup is right
+Go to cli_wallet and execute command: `get_witness YOUR_WITNESS_NAME` and if you check the output, you should be able to you last confirmed block
 
 
 
