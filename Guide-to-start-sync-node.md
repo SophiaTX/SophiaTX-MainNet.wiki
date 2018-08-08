@@ -83,3 +83,10 @@ Output should look like something like this
 }
 ```
 You can rerun this command a few times and see the head_block_age is up to date
+
+### Setting up seednode
+If you have followed all steps, now you can create a seednode and be official part of our network. To do that you just need to edit following line in config.ini .
+```
+p2p-endpoint = 0.0.0.0:60000 
+```
+Please be sure, that your is open for p2p traffic. 
