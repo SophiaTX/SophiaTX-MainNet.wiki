@@ -89,4 +89,4 @@ If you have followed all steps, now you can create a seednode and be official pa
 ```
 p2p-endpoint = 0.0.0.0:60000 
 ```
-Please be sure, that your is open for p2p traffic. 
+Please be sure, that your node is open for p2p traffic. 
