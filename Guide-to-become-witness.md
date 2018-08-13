@@ -34,11 +34,6 @@ Output should look like something like this
   "pub_key": "SPH6m3vR9ZfRiGCSmpdY8G6kaAjXxGYBxu6pRE99cFL95SEcxEWeh"
 }
 ```
-Now you need to vest tokens to you account and update yourself as witness
-```
-unlocked >>> transfer_to_vesting YOUR_ACCOUNT_NAME YOUR_ACCOUNT_NAME "250000 SPHTX" true
-unlocked >>> update_witness YOUR_ACCOUNT_NAME "YOUR_URL" SPH6m3vR9ZfRiGCSmpdY8G6kaAjXxGYBxu6pRE99cFL95SEcxEWeh {} true
-```
 Now kill the daemon and modify config.ini
 Now you can reedit config.ini with following properties (you can remove rest of the plugins if you want to be just the witness)
 
@@ -51,6 +46,13 @@ private-key = 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6 (just example)
 ```
 And rerun the daemon with command 
 ``` ./sophiatxd ```
+
+Now you need to vest tokens to you account and update yourself as witness
+```
+unlocked >>> transfer_to_vesting YOUR_ACCOUNT_NAME YOUR_ACCOUNT_NAME "250000 SPHTX" true
+unlocked >>> update_witness YOUR_ACCOUNT_NAME "YOUR_URL" SPH6m3vR9ZfRiGCSmpdY8G6kaAjXxGYBxu6pRE99cFL95SEcxEWeh {} true
+```
+
 ### Check if your setup is right
 Go to cli_wallet and execute command: `get_witness YOUR_WITNESS_NAME` and if you check the output, you should be able to you last confirmed block
 
