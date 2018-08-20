@@ -3,6 +3,62 @@ This method is used by faucets to create new accounts for other users which must
 ```
 curl -s --data '{"jsonrpc":"2.0", "method":"create_account_with_keys", "params":["CREATOR", "SEED_FOR_NAME", "{}", PUB_KEY, PUB_KEY, PUB_KEY, true], "id":1}' -X POST CLI_WALLET_URL
 ```
+Example output:
+```json
+{
+   "id":1,
+   "result":{
+      "ref_block_num":9705,
+      "ref_block_prefix":344575789,
+      "expiration":"2018-08-20T10:55:09",
+      "operations":[
+         [
+            "account_create",
+            {
+               "fee":"0.000000 SPHTX",
+               "creator":"CREATOR",
+               "name_seed":"SEED_FOR_NAME",
+               "owner":{
+                  "weight_threshold":1,
+                  "account_auths":[
+
+                  ],
+                  "key_auths":[
+                     [
+                        "SPH8Zbi8EeRbBFX79N7DfQvn9SXz1Fy4PFjmrYQ8TSnftnYyMCdCq",
+                        1
+                     ]
+                  ]
+               },
+               "active":{
+                  "weight_threshold":1,
+                  "account_auths":[
+
+                  ],
+                  "key_auths":[
+                     [
+                        "SPH8Zbi8EeRbBFX79N7DfQvn9SXz1Fy4PFjmrYQ8TSnftnYyMCdCq",
+                        1
+                     ]
+                  ]
+               },
+               "memo_key":"SPH8Zbi8EeRbBFX79N7DfQvn9SXz1Fy4PFjmrYQ8TSnftnYyMCdCq",
+               "json_metadata":"{}"
+            }
+         ]
+      ],
+      "extensions":[
+
+      ],
+      "signatures":[
+         "204dbb2f2a1975ab40c3c461b30fa8b4bbeb6dbc459397350a853f1f44701d9a0922dce3ad5b53bcce680af1b0d163749efa9ee9f2ae91584463c8e134032f9c00"
+      ],
+      "transaction_id":"1b43e4868976afea3eee35bd408eebd263ca9e27",
+      "block_num":140778,
+      "transaction_num":0
+   }
+}
+```
 ## get_account
 Returns information about the given account. Example curl command:
 ```
