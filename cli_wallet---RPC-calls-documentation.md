@@ -462,7 +462,39 @@ Example output:
 ## transfer
 Transfer funds from one account to another. Example curl command:
 ```bash
-curl -s --data '{"jsonrpc": "2.0", "method": "transfer", "params": ["FROM_ACC", "TO_ACC", "MEMO", "10 SPHTX", true ], "id": 1}' -X POST CLI_WALLET_URL
+curl -s --data '{"jsonrpc": "2.0", "method": "transfer", "params": ["FROM_ACC", "TO_ACC", "10 SPHTX", "MEMO", true ], "id": 1}' -X POST CLI_WALLET_URL
+```
+Example output:
+```json
+{
+   "id":1,
+   "result":{
+      "ref_block_num":9796,
+      "ref_block_prefix":3677353971,
+      "expiration":"2018-08-20T10:59:42",
+      "operations":[
+         [
+            "transfer",
+            {
+               "fee":"0.010000 SPHTX",
+               "from":"FROM_ACC",
+               "to":"TO_ACC",
+               "amount":"10.000000 SPHTX",
+               "memo":"MEMO"
+            }
+         ]
+      ],
+      "extensions":[
+
+      ],
+      "signatures":[
+         "1f7f5b6f9aba7f81b5063be3ea105e30cd651de84a7998d9e8d5762e7a374ca8f246e2895b67982b712b4cd6f33e0da886a46ed67b353403ee32c7025a225209a3"
+      ],
+      "transaction_id":"f85c278b64791484a313905013eb12b579853368",
+      "block_num":140869,
+      "transaction_num":0
+   }
+}
 ```
 ## transfer_to_vesting
 Transfer SPHTX into a vesting fund represented by vesting shares (VESTS). Example curl command:
