@@ -501,8 +501,69 @@ Transfer SPHTX into a vesting fund represented by vesting shares (VESTS). Exampl
 ```bash
 curl -s --data '{"jsonrpc": "2.0", "method": "transfer_to_vesting", "params": ["FROM_ACC", "TO_ACC", "10 SPHTX", true ], "id": 1}' -X POST CLI_WALLET_URL
 ```
+Example output:
+```json
+{
+   "id":1,
+   "result":{
+      "ref_block_num":10117,
+      "ref_block_prefix":1195757355,
+      "expiration":"2018-08-20T11:15:45",
+      "operations":[
+         [
+            "transfer_to_vesting",
+            {
+               "fee":"0.000000 SPHTX",
+               "from":"FROM_ACC",
+               "to":"TO_ACC",
+               "amount":"10.000000 SPHTX"
+            }
+         ]
+      ],
+      "extensions":[
+
+      ],
+      "signatures":[
+         "1f1256e41a0681a4edac50e64c6d961d1e4b8061daf7970c16a2402a05583c4547527e6b01f3f90b8c3cc3ee84f078af5f43586b38104a851decfb562c3cbdf7a0"
+      ],
+      "transaction_id":"b9279a1aefed6918e465362db6083c3949677fbd",
+      "block_num":141190,
+      "transaction_num":0
+   }
+}
+```
 ## withdraw_vesting
 Set up a vesting withdraw request. The request is fulfilled once a day over the next 27 days. Example curl command:
 ```bash
-curl -s --data '{"jsonrpc": "2.0", "method": "withdraw_vesting", "params": ["FROM_ACC", "10 SPHTX", true ], "id": 1}' -X POST CLI_WALLET_URL
+curl -s --data '{"jsonrpc": "2.0", "method": "withdraw_vesting", "params": ["FROM_ACC", "10 VESTS", true ], "id": 1}' -X POST CLI_WALLET_URL
+```
+Example output:
+```json
+{
+   "id":1,
+   "result":{
+      "ref_block_num":10199,
+      "ref_block_prefix":2603750878,
+      "expiration":"2018-08-20T11:19:51",
+      "operations":[
+         [
+            "withdraw_vesting",
+            {
+               "fee":"0.000000 SPHTX",
+               "account":"FROM_ACC",
+               "vesting_shares":"10.000000 VESTS"
+            }
+         ]
+      ],
+      "extensions":[
+
+      ],
+      "signatures":[
+         "1f6c185ca033443982cbacde61e9d0bcdb0bb393f15aec6a7f00fb0d3e3a48b9774f62824823c3aca1574940b1b822c9e4b15bc72728b639179cdcdc55b8dcf517"
+      ],
+      "transaction_id":"9139206e779cf35901de7b8104b225c529408b24",
+      "block_num":141272,
+      "transaction_num":0
+   }
+}
 ```
