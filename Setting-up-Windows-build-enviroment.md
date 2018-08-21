@@ -17,7 +17,7 @@ First download the following software:
 
 [Boost1.60](https://www.boost.org/users/history/version_1_60_0.html)
 
-[openssl-1.0.2o](https://www.openssl.org/source/)
+[openssl-1.0.2p](https://www.openssl.org/source/)
 # Building
 ## Building openssl
 Run following commands in x64 Native Tools Command Prompt for VS 2017:
