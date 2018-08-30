@@ -27,6 +27,7 @@ Create folder /var/lib/jenkins/libs. Then start a slave and set up this env var:
 * CC=/usr/bin/gcc-7
 * CXX=/usr/bin/g++-7
 * JAVA_HOME=/usr/lib64/jvm/java-1.8.0-openjdk-1.8.0/
+
 For RPM package creation you need to do this additional steps
 ```
 sudo zypper install rpm-build
