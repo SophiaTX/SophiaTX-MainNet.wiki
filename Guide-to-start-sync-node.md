@@ -13,14 +13,9 @@ nano config.ini
 And add following configuration to your config.ini
 ```
 plugin = condenser_api
-plugin = account_history
-plugin = account_history_api
-plugin = account_by_key
 plugin = chain_api
 plugin = database_api
 plugin = block_api
-plugin = network_broadcast_api
-plugin = custom_api
 
 webserver-ws-endpoint = 0.0.0.0:8090
 ``` 
