@@ -57,7 +57,10 @@ unlocked >>> update_witness YOUR_ACCOUNT_NAME "YOUR_URL" SPH6m3vR9ZfRiGCSmpdY8G6
 Go to cli_wallet and execute command: `get_witness YOUR_WITNESS_NAME` and if you check the output, you should be able to you last confirmed block
 
 ### Setup price feeding service
-Install the price feeder script: `npm install -g sophiatx-price-feeder`. Once done, test it with `feeder <YOUR_ACCOUNT_NAME> 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6`. Use your actual mining key, as entered into config.ini.
+Install the price feeder script: `npm install -g sophiatx-price-feeder`. 
+
+Once done, test it with `feeder <YOUR_ACCOUNT_NAME> 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6`. Use your actual mining key, as entered into config.ini.
+
 Once the script functionality is checked, run it regularly, at lease once per day. You can use e.g. crond service on Linux. 
 
 
