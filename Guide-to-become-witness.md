@@ -61,8 +61,15 @@ Install the price feeder script: `npm install -g sophiatx-price-feeder`.
 
 Once done, test it with:
 
- `feeder <YOUR_ACCOUNT_NAME> 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6`. Use your actual mining key, as entered into config.ini.
+ `feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>`, e.g. `feeder <YOUR_ACCOUNT_NAME> 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6`. Use your actual mining key, as entered into config.ini.
 
-Once the script functionality is checked, run it regularly, at lease once per day. You can use e.g. crond service on Linux. 
+Once the script functionality is checked, run it regularly, at lease once per day. You can use e.g. crond service on Linux:
+
+```
+crontab
+0 * * * * feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>
+<ctrl-D>
+```
+ 
 
 
