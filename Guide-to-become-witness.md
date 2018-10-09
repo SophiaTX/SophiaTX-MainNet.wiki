@@ -66,10 +66,9 @@ Once done, test it with:
 Once the script functionality is checked, run it regularly, at lease once per day. You can use e.g. crond service on Linux:
 
 ```
-$ crontab
+crontab
 0 * * * * feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>
 <ctrl-D>
-$
 ```
  
 
