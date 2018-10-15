@@ -67,7 +67,7 @@ Once the script functionality is checked, run it regularly, at lease once per da
 
 ```
 crontab
-0 * * * * feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>
+0 * * * * /usr/local/bin/feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>
 <ctrl-D>
 ```
  
