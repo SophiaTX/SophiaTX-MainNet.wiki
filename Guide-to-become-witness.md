@@ -72,6 +72,9 @@ crontab
 ```
 
 ## Setup NTP Time Synchronization
+### Suse
+[Suse guide](https://www.suse.com/documentation/sles11/book_sle_admin/data/sec_netz_xntp_netconf.html)
+### Ubuntu
 Please install ntpd by executing following command:
 ```
 sudo apt-get install ntp
@@ -99,8 +102,6 @@ Example:
  pugot.canonical 17.253.34.125    2 u    -   64    1   11.398   -1.159   0.000
  chilipepper.can 145.238.203.14   2 u    1   64    1   10.779   -1.549   0.000
 
-```
- 
- 
+``` 
 
 
