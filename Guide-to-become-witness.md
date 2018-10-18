@@ -75,6 +75,10 @@ crontab
 ### Suse
 [Suse guide](https://www.suse.com/documentation/sles11/book_sle_admin/data/sec_netz_xntp_netconf.html)
 ### Ubuntu
+Before installing ntpd, we should turn off timesyncd:
+```
+sudo timedatectl set-ntp no
+```
 Please install ntpd by executing following command:
 ```
 sudo apt-get install ntp
