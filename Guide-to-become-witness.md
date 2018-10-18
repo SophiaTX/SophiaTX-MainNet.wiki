@@ -71,7 +71,7 @@ crontab
 <ctrl-D>
 ```
 
-## Setup NTP sync
+## Setup NTP Time Synchronization
 Please install ntpd by executing following command:
 ```
 sudo apt-get install ntp
