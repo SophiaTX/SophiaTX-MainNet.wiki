@@ -70,6 +70,37 @@ crontab
 0 * * * * /usr/local/bin/feeder <YOUR_ACCOUNT_NAME> <YOUR_MINING_KEY>
 <ctrl-D>
 ```
+
+## Setup NTP sync
+Please install ntpd by executing following command:
+```
+sudo apt-get install ntp
+```
+ntpd will be started automatically after install. You can query ntpd for status information to verify that everything is working:
+```
+sudo ntpq -p
+```
+Example:
+```
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 0.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.000
+ 1.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.000
+ 2.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.000
+ 3.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.000
+ ntp.ubuntu.com  .POOL.          16 p    -   64    0    0.000    0.000   0.000
+ ec2-52-17-231-7 193.120.142.71   2 u    -   64    1    0.483   -1.022   0.025
+ ec2-52-209-118- 89.101.218.6     2 u    1   64    1    0.679   -1.663   0.267
+ tshirt.heanet.i .PPS.            1 u    -   64    1    3.800   -0.999   0.017
+ meg.magnet.ie   195.66.241.2     2 u    -   64    1    1.549   -0.667   0.276
+ ec2-34-242-217- 89.101.218.6     2 u    -   64    1    0.817    1.451   0.092
+ t1.time.ir2.yah 212.82.106.33    2 u    1   64    1    1.666   -0.939   0.005
+ mirror.datacent 192.36.144.22    2 u    1   64    1   48.287   -0.197   0.036
+ pugot.canonical 17.253.34.125    2 u    -   64    1   11.398   -1.159   0.000
+ chilipepper.can 145.238.203.14   2 u    1   64    1   10.779   -1.549   0.000
+
+```
+ 
  
 
 
