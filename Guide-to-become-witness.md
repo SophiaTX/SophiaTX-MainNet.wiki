@@ -43,6 +43,10 @@ plugin = witness
 witness = "YOUR_ACCOUNT_NAME"
 
 private-key = 5J7ejuMu2ZkNWQ367X38wVvBWFzgbsjPvw6PLNtwsYEQrbhigT6 (just example)
+
+enable-stale-production = false
+
+required-participation = 35
 ```
 And rerun the daemon with command 
 ``` ./sophiatxd ```
