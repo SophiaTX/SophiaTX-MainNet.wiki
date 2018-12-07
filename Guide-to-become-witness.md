@@ -14,8 +14,6 @@ And modify this properties:
 ```
 plugin = condenser_api
 plugin = network_broadcast_api
-
-webserver-ws-endpoint = 0.0.0.0:8090
 ```
 Now start cli_wallet, create new wallet file and key for witness
 
