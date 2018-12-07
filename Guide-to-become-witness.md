@@ -19,7 +19,8 @@ webserver-ws-endpoint = 0.0.0.0:9191
 ```
 Now start `cli_wallet`, create new wallet file and key for witness
 
-```./cli_wallet
+```
+./cli_wallet
 new >>> set_password YOUR_PASSWORD
 locked >>> unlock YOUR_PASSWORD
 unlocked >>> import_key YOUR_PRIVATE_KEY
