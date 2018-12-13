@@ -121,4 +121,4 @@ As a base, AES256 is used.
 
 Group key is of length 256 bites. Initialisation vector of length 256 bites is randomly generated and added as a parameter to the messages where group key encryption is used. 
 
-Shared secret between sender and recipient is derived from sender's private and recipient's public keys or recipient's private and sender's public keys using Elliptic curve integrated encryption scheme (ECIES) over SECP259K1 curve. The resulting 512 bites are split to halfs, one half used as IV and the other as key in AES256 schema.
+Shared secret between sender and recipient is derived from sender's private and recipient's public keys or recipient's private and sender's public keys using Elliptic curve integrated encryption scheme (ECIES) over SECP256K1 curve. The resulting 512 bites are split to halfs, one half used as IV and the other as key in AES256 schema.
