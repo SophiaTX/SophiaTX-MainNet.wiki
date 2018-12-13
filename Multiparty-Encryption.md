@@ -120,6 +120,37 @@ This payload is then encrypted using group key, and packed into a JSON wrapper:
 
 As a base, AES256 is used. 
 
-Group key is of length 256 bites. Initialisation vector of length 256 bites is randomly generated and added as a parameter to the messages where group key encryption is used. 
+Group key is of length 256 bits. Initialisation vector of length 256 bits is randomly generated and added as a parameter to the messages where group key encryption is used. 
 
-Shared secret between sender and recipient is derived from sender's private and recipient's public keys or recipient's private and sender's public keys using Elliptic curve integrated encryption scheme (ECIES) over SECP256K1 curve. The resulting 512 bites are split to halfs, one half used as IV and the other as key in AES256 schema.
+Shared secret between sender and recipient is derived from sender's private and recipient's public keys or recipient's private and sender's public keys using Elliptic curve integrated encryption scheme (ECIES) over SECP256K1 curve. The resulting 512 bits are split to halfs, one half used as IV and the other as key in AES256 schema.
+
+# API
+The multiparty messaging plugin was developed as a reference implementation. Its usability is limited to be run on end-user's node, and the node must not expose its API to general public. The plugin is started when the following parameters are added to the daemon when starting:
+```
+--plugin multiparty_messaging --mpm-app-id 2 --mpm-account <MYACCOUNT> --mpm-private-key <PRIVATE_MEMO_KEY>
+```
+NOTE: The `mpm-account` and `mpm-private-key` can be repeated more than once. 
+
+Once the plugin is started, it starts listening for `custom_json_operations` with the given application ID and executes the logic as described above. It stores in database information about all past and active groups the user has been involved in, as well as all decoded messages. 
+The API calls can be split into two logical part: 
+* Retrieving the group and messages info from the database, namely `get_group`, `get_group_name`, `list_my_groups` and `list_messages`.  
+* Preparing encrypted `custom_json_operations` payloads. The returned payloads has to be sent to the provided addresses either with Alexandria SDKs or cli_wallet. 
+
+### Example 
+First create the group invitation by user `initminer` using wscat:
+```
+> {"jsonrpc":"2.0", "id":1, "method":"multiparty_messaging.create_group", "params":{"admin":"initminer", "description":"blah", "members":["kpX6yHkAb_RIEuQ7g7UVoGwpUKo"]}}
+< {"jsonrpc":"2.0","result":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","operation_payloads":[["kpX6yHkAb_RIEuQ7g7UVoGwpUKo",{"sender":"SPH8HWPUynRQnH8QCHdCvebNKbKGuVpZ9FZpg3EWv9UN5qayA8v7k","recipient":"SPH7t5298LP6CDuC8SHT7PGaH7rvqCYgV6sCsrT55VLJXEuQXWnPw","data":"396a3370a56a188403c1185b6ac98d69d01a2c42699a986da80f1d762e54671d82a9097983a228da8635d157d24c01bd9fe20ea0c1a390a6d6c7a247eea80ab3b6f4649c1dc1d3539307a36e9f525f8bab3416ccaf1bac26ee539ea0e289489a1f0261ac9a9f5a95317c3fe62bd49b3b0a5f85db3708eab406e6f181deb6a6fce851154f7ded1495befd308a33abe7002798f4a3d45adbb0c52a97175dbe14e76850d40b05d1147e4d070320051c6c46de600307e5ad59aa0290deb6368e92974a98047f96c5b70a7be005dd455c1557"}]]},"id":1}
+```
+Group name `"wY8SqXZDuH3SL0Im0G5vuZOch6g"` was generated, as well as one invitation.
+The returned invitation payload is then sent using cli_wallet:
+```
+unlocked >>> send_custom_json_document 2 initminer ["kpX6yHkAb_RIEuQ7g7UVoGwpUKo"] "{\"sender\":\"SPH8HWPUynRQnH8QCHdCvebNKbKGuVpZ9FZpg3EWv9UN5qayA8v7k\",\"recipient\":\"SPH7t5298LP6CDuC8SHT7PGaH7rvqCYgV6sCsrT55VLJXEuQXWnPw\",\"data\":\"396a3370a56a188403c1185b6ac98d69d01a2c42699a986da80f1d762e54671d82a9097983a228da8635d157d24c01bd9fe20ea0c1a390a6d6c7a247eea80ab3b6f4649c1dc1d3539307a36e9f525f8bab3416ccaf1bac26ee539ea0e289489a1f0261ac9a9f5a95317c3fe62bd49b3b0a5f85db3708eab406e6f181deb6a6fce851154f7ded1495befd308a33abe7002798f4a3d45adbb0c52a97175dbe14e76850d40b05d1147e4d070320051c6c46de600307e5ad59aa0290deb6368e92974a98047f96c5b70a7be005dd455c1557\"}" true
+```
+We can check success of the operation again with wscat:
+```
+> {"jsonrpc":"2.0", "id":2, "method":"multiparty_messaging.get_group", "params":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g"}}
+< {"jsonrpc":"2.0","result":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","current_group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","description":"blah","members":["initminer","kpX6yHkAb_RIEuQ7g7UVoGwpUKo"],"admin":"initminer","group_key":"cbf3dbd5ad466d7f16675d5fd8ee233dd466bcafd32ca785e5c3b80c829371bb","messages":0},"id":2}
+```
+
+
