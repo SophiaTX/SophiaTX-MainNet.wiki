@@ -115,7 +115,8 @@ This payload is then encrypted using group key, and packed into a JSON wrapper:
 }
 ```
 
-#Encryption
+# Encryption
+
 As a base, AES256 is used. 
 
 Group key is of length 256 bites. Initialisation vector of length 256 bites is randomly generated and added as a parameter to the messages where group key encryption is used. 
