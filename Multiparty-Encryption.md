@@ -1,4 +1,5 @@
-Multiparty encryption operates in a closed group of participants, managed by one admin. 
+Multiparty encryption operates in a closed group of participants, managed by one admin. Multiparty messaging is implemented as an application on top of SophiaTX's `custom_json_operation`.
+
 # Use cases
 
 ## Group creation
