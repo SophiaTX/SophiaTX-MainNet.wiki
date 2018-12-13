@@ -56,7 +56,7 @@ This payload is then encrypted using sender-recipient shared secret, and packed 
 ```
 
 ## Group update
-Group update is sent from admin to the group address. 
+Group update is sent from admin to the actual group address. 
 The format of the JSON payload is as follows:
 ```
 {
@@ -72,3 +72,52 @@ The format of the JSON payload is as follows:
   }
 }
 ```
+
+Would the group key change, the new key is encoded either with group key or with shared secrets for each individual group participant. The later must be used in case of deleting participants. 
+The first case has then the following format:
+```
+"new_key" : [["SPH1111111111111111111111111111111114T1Anm", "<ENCRYPTED_GROUP_KEY>"]]
+```
+
+The second case will end in a list of encrypted keys:
+```
+"new_key" : [
+    ["<RECIPIENT1 PUBLIC MEMO KEY>", "<GROUP KEY ENCRYPTED WITH SENDER-RECIPIENT1 SHARED SECRET>"],
+    ["<RECIPIENT2 PUBLIC MEMO KEY>", "<GROUP KEY ENCRYPTED WITH SENDER-RECIPIENT2 SHARED SECRET>"],
+(...)
+    ["<RECIPIENT3 PUBLIC MEMO KEY>", "<GROUP KEY ENCRYPTED WITH SENDER-RECIPIENT3 SHARED SECRET>"]
+]
+```
+
+This payload is then encrypted using group key, and packed into a JSON wrapper:
+```
+{
+  "iv": "<INITIAL VECTOR FOR AES>",
+  "data" : "<HEX ENCODED BYTE ARRAY OF THE ENCRYPTED PAYLOAD>"
+}
+```
+
+## Group message
+Group update is sent from a group member to the actual group address. 
+
+```
+{
+  "type" : 1,
+  "message_data" : "<HEX ENCODED COMMUNICATION>"
+}
+```
+
+This payload is then encrypted using group key, and packed into a JSON wrapper:
+```
+{
+  "iv": "<INITIAL VECTOR FOR AES>",
+  "data" : "<HEX ENCODED BYTE ARRAY OF THE ENCRYPTED PAYLOAD>"
+}
+```
+
+#Encryption
+As a base, AES256 is used. 
+
+Group key is of length 256 bites. Initialisation vector of length 256 bites is randomly generated and added as a parameter to the messages where group key encryption is used. 
+
+Shared secret between sender and recipient is derived from sender's private and recipient's public keys or recipient's private and sender's public keys using Elliptic curve integrated encryption scheme (ECIES) over SECP259K1 curve. The resulting 512 bites are split to halfs, one half used as IV and the other as key in AES256 schema.
