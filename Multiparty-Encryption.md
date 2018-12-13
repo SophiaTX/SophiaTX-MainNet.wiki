@@ -1,5 +1,5 @@
 Multiparty encryption operates in a closed group of participants, managed by one admin. 
-# USE CASES
+# Use cases
 
 ## Group creation
 Group is created by assigning it a new random name ("group address"), a group key, and individually inviting initial participants to it. The invite is encrypted and readable only to the sender (admin) and recipient (new group member).
