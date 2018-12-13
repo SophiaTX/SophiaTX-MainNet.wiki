@@ -175,7 +175,7 @@ unlocked >>>
 We can check success of the operation again with wscat:
 ```
 > {"jsonrpc":"2.0", "id":2, "method":"multiparty_messaging.get_group", "params":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g"}}
-< {"jsonrpc":"2.0","result":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","current_group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","description":"blah","members":["initminer","kpX6yHkAb_RIEuQ7g7UVoGwpUKo"],"admin":"initminer","group_key":"cbf3dbd5ad466d7f16675d5fd8ee233dd466bcafd32ca785e5c3b80c829371bb","messages":0},"id":2}
+< {"jsonrpc":"2.0","result":{"group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","current_group_name":"wY8SqXZDuH3SL0Im0G5vuZOch6g","description":"blah","members":["kpX6yHkAb_RIEuQ7g7UVoGwpUKo","initminer"],"admin":"initminer","group_key":"b019a8e962d111b020f0fd0181f3e59e6f7727076fce2486bc28cf8c0270a589","messages":1},"id":2}
 ```
 
 
